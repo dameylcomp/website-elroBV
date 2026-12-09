@@ -49,3 +49,13 @@ add_action( 'init', function () {
 } );
 
 require_once get_theme_file_path( 'inc/icons.php' );
+
+/**
+ * Pagina's standaard openen met de template zichtbaar ("Toon template").
+ * De editor toont dan de pagina zoals op de site, zonder los titelveld;
+ * de paginanaam staat in de zijbalk. Pagina's met de standaardtemplate
+ * tonen de titel gewoon als bewerkbaar titelblok.
+ */
+add_action( 'init', function () {
+	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
+} );
