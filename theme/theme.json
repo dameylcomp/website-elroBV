@@ -31,7 +31,17 @@
 				{
 					"slug": "hero-fade",
 					"name": "Hero overloop",
-					"gradient": "linear-gradient(90deg, rgba(1,11,26,0.95) 0%, rgba(1,11,26,0.8) 35%, rgba(1,11,26,0.1) 70%, rgba(1,11,26,0) 100%)"
+					"gradient": "linear-gradient(90deg, #010B1A 0%, rgba(1,11,26,0.65) 22%, rgba(1,11,26,0) 55%), linear-gradient(0deg, #010B1A 0%, rgba(1,11,26,0) 28%)"
+				},
+				{
+					"slug": "hero-fade-mobile",
+					"name": "Hero overloop (mobiel)",
+					"gradient": "linear-gradient(90deg, rgba(1,11,26,0.92) 0%, rgba(1,11,26,0.7) 55%, rgba(1,11,26,0.25) 100%), linear-gradient(0deg, #010B1A 0%, rgba(1,11,26,0) 30%)"
+				},
+				{
+					"slug": "usp",
+					"name": "USP-achtergrond",
+					"gradient": "radial-gradient(ellipse at 75% 20%, #1E375B 0%, #0B2042 35%, #061830 65%, #010B1A 100%)"
 				}
 			]
 		},
