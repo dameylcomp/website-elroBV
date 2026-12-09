@@ -10,7 +10,9 @@
  * @package elrobv
  */
 
-$elrobv_home = home_url( '/' );
+$elrobv_home          = home_url( '/' );
+$elrobv_menu_diensten = function_exists( 'elrobv_menu_id' ) ? elrobv_menu_id( 'footer-diensten' ) : 0;
+$elrobv_menu_elro     = function_exists( 'elrobv_menu_id' ) ? elrobv_menu_id( 'footer-elro' ) : 0;
 ?>
 <!-- wp:group {"align":"full","className":"elro-footer","backgroundColor":"navy-950","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull elro-footer has-navy-950-background-color has-background">
@@ -66,31 +68,7 @@ $elrobv_home = home_url( '/' );
 <h2 class="wp-block-heading elro-footer__heading">Diensten</h2>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"elro-footer__links"} -->
-<ul class="wp-block-list elro-footer__links"><!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/vochtwering/' ); ?>">Vochtwering</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/kelderafdichting/' ); ?>">Kelderafdichting</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/schimmelbestrijding/' ); ?>">Schimmelbestrijding</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/optrekkend-vocht/' ); ?>">Optrekkend vocht</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/doorslaand-vocht/' ); ?>">Doorslaand vocht</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'diensten/condensproblemen/' ); ?>">Condensproblemen</a></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
+<!-- wp:navigation {<?php echo $elrobv_menu_diensten ? '"ref":' . (int) $elrobv_menu_diensten . ',' : ''; ?>"overlayMenu":"never","className":"elro-footer__nav","layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"Diensten"} /-->
 </div>
 <!-- /wp:column -->
 
@@ -100,27 +78,7 @@ $elrobv_home = home_url( '/' );
 <h2 class="wp-block-heading elro-footer__heading">ELRO</h2>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"elro-footer__links"} -->
-<ul class="wp-block-list elro-footer__links"><!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'over-elro/' ); ?>">Over ELRO</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'projecten/' ); ?>">Projecten</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'kenniscentrum/' ); ?>">Kenniscentrum</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'reviews/' ); ?>">Reviews</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="<?php echo esc_url( $elrobv_home . 'contact/' ); ?>">Contact</a></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
+<!-- wp:navigation {<?php echo $elrobv_menu_elro ? '"ref":' . (int) $elrobv_menu_elro . ',' : ''; ?>"overlayMenu":"never","className":"elro-footer__nav","layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"ELRO"} /-->
 </div>
 <!-- /wp:column -->
 

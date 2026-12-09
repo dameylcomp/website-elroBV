@@ -626,6 +626,19 @@ body {
 	font-size: var(--wp--preset--font-size--small);
 }
 
+/* Footermenu's (navigatieblok, verticaal) */
+.elro-footer__nav {
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.elro-footer__nav .wp-block-navigation__container {
+	gap: 0.4rem;
+}
+
+.elro-footer__nav .wp-block-navigation-item__content {
+	padding: 0;
+}
+
 .elro-footer a {
 	color: var(--wp--preset--color--muted);
 	text-decoration: none;
