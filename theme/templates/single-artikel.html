@@ -1,0 +1,85 @@
+<!-- wp:template-part {"slug":"header","area":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","align":"full","className":"elro-main","style":{"spacing":{"margin":{"top":"0"},"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group alignfull elro-main" style="margin-top:0">
+<!-- wp:group {"align":"full","className":"elro-page-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"gradient":"usp","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull elro-page-hero has-usp-gradient-background has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:paragraph {"className":"elro-eyebrow elro-terug","fontSize":"small"} -->
+<p class="elro-eyebrow elro-terug has-small-font-size"><a href="/kenniscentrum/">← Kenniscentrum</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:post-title {"level":1,"className":"elro-page-hero__title"} /-->
+
+<!-- wp:group {"className":"elro-artikel-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group elro-artikel-meta">
+<!-- wp:post-terms {"term":"kennis_onderwerp","separator":" · ","className":"elro-project-terms","fontSize":"small"} /-->
+
+<!-- wp:post-date {"format":"j F Y","fontSize":"small"} /-->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"elrobv/leestijd"}}},"fontSize":"small"} -->
+<p class="has-small-font-size"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:post-excerpt {"className":"elro-page-hero__lead","textColor":"muted","fontSize":"large"} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"elro-section elro-artikel","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull elro-section elro-artikel" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"elro-project-foto"} /-->
+
+<!-- wp:post-content {"className":"elro-artikel__tekst","layout":{"type":"default"}} /-->
+
+<!-- wp:group {"className":"elro-tip elro-toon-als--tip","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
+<div class="wp-block-group elro-tip elro-toon-als--tip">
+<!-- wp:html -->
+<svg class="elro-icon elro-icon--orange" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M24 5a13 13 0 0 0-8 23.3c1.3 1 2 2.5 2 4.1V35h12v-2.6c0-1.6.7-3.1 2-4.1A13 13 0 0 0 24 5Z"/><path d="M19 40h10"/><path d="M21 44h6"/></svg>
+<!-- /wp:html -->
+
+<!-- wp:group {"layout":{"type":"default"}} -->
+<div class="wp-block-group">
+<!-- wp:paragraph {"className":"elro-tip__label"} -->
+<p class="elro-tip__label">Tip van de specialist</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"tip"}}}},"className":"elro-tip__tekst"} -->
+<p class="elro-tip__tekst"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elro-card elro-artikel__cta","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-card elro-artikel__cta">
+<!-- wp:heading {"className":"elro-feiten__titel"} -->
+<h2 class="wp-block-heading elro-feiten__titel">Hulp nodig bij uw situatie?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"muted"} -->
+<p class="has-muted-color has-text-color">Elke woning is anders. We komen vrijblijvend langs voor een inspectie en een eerlijk advies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons">
+<!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Gratis inspectie aanvragen</a></div>
+<!-- /wp:button -->
+
+<!-- wp:button {"metadata":{"bindings":{"url":{"source":"elrobv/dienst"},"text":{"source":"elrobv/dienst"}}},"className":"is-style-ghost elro-toon-als--dienst_pagina"} -->
+<div class="wp-block-button is-style-ghost elro-toon-als--dienst_pagina"><a class="wp-block-button__link wp-element-button"></a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:pattern {"slug":"elrobv/artikelen-meer"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->

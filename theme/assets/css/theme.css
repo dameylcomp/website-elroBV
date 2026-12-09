@@ -878,13 +878,13 @@ body {
 /* ------------------------------------------------------------------ *
  * Projecten
  * ------------------------------------------------------------------ */
-.elro-projecten__grid.elro-projecten__grid {
+.elro-kaarten__grid.elro-kaarten__grid {
 	gap: var(--wp--preset--spacing--40);
 	padding: 0;
 	list-style: none;
 }
 
-.elro-project-card {
+.elro-post-card {
 	position: relative;
 	height: 100%;
 	overflow: hidden;
@@ -897,41 +897,41 @@ body {
 	transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.elro-project-card:hover,
-.elro-project-card:focus-within {
+.elro-post-card:hover,
+.elro-post-card:focus-within {
 	transform: translateY(-3px);
 	border-color: var(--wp--preset--color--blue);
 }
 
-.elro-project-card:focus-within {
+.elro-post-card:focus-within {
 	outline: 3px solid var(--wp--preset--color--orange);
 	outline-offset: 2px;
 }
 
-.elro-project-card__image {
+.elro-post-card__image {
 	margin: 0;
 	/* Lege plek als er (nog) geen projectfoto is */
 	background-color: var(--wp--preset--color--navy-700);
 	aspect-ratio: 4 / 3;
 }
 
-.elro-project-card__image img {
+.elro-post-card__image img {
 	display: block;
 }
 
-.elro-project-card__body {
+.elro-post-card__body {
 	padding: var(--wp--preset--spacing--40);
 }
 
-.elro-project-card__body > * {
+.elro-post-card__body > * {
 	margin-block: 0;
 }
 
-.elro-project-card__body > * + * {
+.elro-post-card__body > * + * {
 	margin-top: 0.5rem;
 }
 
-.elro-project-card__terms,
+.elro-post-card__terms,
 .elro-project-terms {
 	color: var(--wp--preset--color--orange);
 	font-weight: 600;
@@ -940,7 +940,7 @@ body {
 }
 
 /* Termen staan in de kaart niet als losse link (de hele kaart is de link) */
-.elro-project-card__terms a {
+.elro-post-card__terms a {
 	color: inherit;
 	text-decoration: none;
 	pointer-events: none;
@@ -955,23 +955,23 @@ body {
 	text-decoration: underline;
 }
 
-.elro-project-card__title a {
+.elro-post-card__title a {
 	color: var(--wp--preset--color--white);
 	text-decoration: none;
 }
 
 /* Hele kaart klikbaar via de titel */
-.elro-project-card__title a::after {
+.elro-post-card__title a::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
 
-.elro-project-card__title a:focus-visible {
+.elro-post-card__title a:focus-visible {
 	outline: none;
 }
 
-.elro-project-card__excerpt .wp-block-post-excerpt__excerpt {
+.elro-post-card__excerpt .wp-block-post-excerpt__excerpt {
 	margin: 0;
 }
 
@@ -1099,7 +1099,7 @@ body {
 	font-weight: 600;
 }
 
-.elro-project-card__plaats {
+.elro-post-card__meta {
 	color: var(--wp--preset--color--muted);
 }
 
@@ -1191,4 +1191,78 @@ body {
 
 .elro-reactie__naam::before {
 	content: "— ";
+}
+
+/* ------------------------------------------------------------------ *
+ * Kenniscentrum: artikelpagina
+ * ------------------------------------------------------------------ */
+.elro-artikel-meta.elro-artikel-meta {
+	gap: 0.25rem 1.25rem;
+	margin-top: var(--wp--preset--spacing--30);
+	color: var(--wp--preset--color--muted);
+}
+
+.elro-artikel-meta > * {
+	margin: 0;
+}
+
+.elro-artikel-meta .elro-project-terms {
+	margin: 0;
+}
+
+.elro-artikel > * + * {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.elro-artikel__tekst {
+	font-size: 1.125rem;
+	line-height: 1.75;
+}
+
+.elro-artikel__tekst > :first-child {
+	margin-top: 0;
+}
+
+.elro-artikel__tekst h2 {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.elro-artikel__tekst h3 {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.elro-artikel__tekst :where(p, li) {
+	color: var(--wp--preset--color--muted);
+}
+
+.elro-artikel__tekst :where(strong) {
+	color: var(--wp--preset--color--white);
+}
+
+/* Tip van de specialist */
+.elro-tip.elro-tip {
+	gap: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--navy-line);
+	border-left: 4px solid var(--wp--preset--color--orange);
+	border-radius: var(--wp--custom--radius--medium);
+	background-color: var(--wp--preset--color--navy-900);
+}
+
+.elro-tip .elro-icon {
+	width: 2.25rem;
+	height: 2.25rem;
+}
+
+.elro-tip p {
+	margin: 0;
+}
+
+.elro-tip__label {
+	font-weight: 700;
+}
+
+.elro-tip__tekst {
+	margin-top: 0.35rem !important;
+	color: var(--wp--preset--color--muted);
 }

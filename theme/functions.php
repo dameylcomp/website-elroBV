@@ -51,7 +51,9 @@ add_action( 'init', function () {
 require_once get_theme_file_path( 'inc/icons.php' );
 require_once get_theme_file_path( 'inc/navigation.php' );
 require_once get_theme_file_path( 'inc/diensten.php' );
+require_once get_theme_file_path( 'inc/kaarten.php' );
 require_once get_theme_file_path( 'inc/projecten.php' );
+require_once get_theme_file_path( 'inc/kennis.php' );
 
 /**
  * Pagina's standaard openen met de template zichtbaar ("Toon template").
