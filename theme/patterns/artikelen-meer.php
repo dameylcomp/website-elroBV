@@ -27,6 +27,6 @@
 </div>
 <!-- /wp:group -->
 
-<?php echo elrobv_blok_artikelen( false, 3, ELROBV_QUERY_MEER_ARTIKELEN ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo elrobv_blok_artikelen( false, 4, ELROBV_QUERY_MEER_ARTIKELEN ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 </div>
 <!-- /wp:group -->

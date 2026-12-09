@@ -17,7 +17,7 @@ const ELROBV_QUERY_MEER_ARTIKELEN = 21;
  * @param int  $query_id Uniek queryId (gebruik ELROBV_QUERY_MEER_ARTIKELEN om het huidige artikel over te slaan).
  * @return string
  */
-function elrobv_blok_artikelen( $archief = true, $aantal = 9, $query_id = 0 ) {
+function elrobv_blok_artikelen( $archief = true, $aantal = 12, $query_id = 0 ) {
 	$leestijd = '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"elrobv/leestijd"}}},"className":"elro-post-card__meta","fontSize":"x-small"} -->
 <p class="elro-post-card__meta has-x-small-font-size"></p>
 <!-- /wp:paragraph -->';

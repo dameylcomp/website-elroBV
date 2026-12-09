@@ -37,7 +37,7 @@ function elrobv_blok_kaarten( $args ) {
 			'query_id'  => 10,
 			'meta_blok' => '',
 			'leeg'      => 'Er is nog niets gepubliceerd.',
-			'kolommen'  => 3,
+			'kolommen'  => 4,
 		)
 	);
 
@@ -59,14 +59,14 @@ function elrobv_blok_kaarten( $args ) {
 	$meta = $args['meta_blok'] ? "\n\n" . $args['meta_blok'] : '';
 
 	$kaart = '<!-- wp:group {"className":"elro-post-card","layout":{"type":"default"}} -->
-<div class="wp-block-group elro-post-card"><!-- wp:post-featured-image {"aspectRatio":"4/3","className":"elro-post-card__image"} /-->
+<div class="wp-block-group elro-post-card"><!-- wp:post-featured-image {"aspectRatio":"16/10","className":"elro-post-card__image"} /-->
 
 <!-- wp:group {"className":"elro-post-card__body","layout":{"type":"default"}} -->
 <div class="wp-block-group elro-post-card__body"><!-- wp:post-terms {"term":"' . esc_attr( $args['taxonomy'] ) . '","separator":" · ","className":"elro-post-card__terms","fontSize":"x-small"} /-->
 
-<!-- wp:post-title {"level":' . ( $args['archief'] ? 2 : 3 ) . ',"isLink":true,"className":"elro-post-card__title","fontSize":"large"} /-->' . $meta . '
+<!-- wp:post-title {"level":' . ( $args['archief'] ? 2 : 3 ) . ',"isLink":true,"className":"elro-post-card__title","fontSize":"medium"} /-->' . $meta . '
 
-<!-- wp:post-excerpt {"excerptLength":22,"className":"elro-post-card__excerpt","textColor":"muted","fontSize":"small"} /--></div>
+<!-- wp:post-excerpt {"excerptLength":16,"className":"elro-post-card__excerpt","textColor":"muted","fontSize":"small"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->';
 
@@ -81,7 +81,7 @@ function elrobv_blok_kaarten( $args ) {
 <!-- /wp:query-pagination -->' : '';
 
 	return '<!-- wp:query ' . wp_json_encode( $query, JSON_UNESCAPED_SLASHES ) . ' -->
-<div class="wp-block-query alignwide elro-kaarten"><!-- wp:post-template {"className":"elro-kaarten__grid","layout":{"type":"grid","columnCount":' . (int) $args['kolommen'] . ',"minimumColumnWidth":"18rem"}} -->
+<div class="wp-block-query alignwide elro-kaarten"><!-- wp:post-template {"className":"elro-kaarten__grid","layout":{"type":"grid","columnCount":' . (int) $args['kolommen'] . ',"minimumColumnWidth":"15rem"}} -->
 ' . $kaart . '
 <!-- /wp:post-template -->' . $paginering . '
 

@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * @param int  $aantal  Aantal projecten.
  * @return string
  */
-function elrobv_blok_projecten( $archief = true, $aantal = 9 ) {
+function elrobv_blok_projecten( $archief = true, $aantal = 12 ) {
 	return elrobv_blok_kaarten(
 		array(
 			'post_type' => 'project',

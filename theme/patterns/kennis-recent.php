@@ -36,6 +36,6 @@
 </div>
 <!-- /wp:group -->
 
-<?php echo elrobv_blok_artikelen( false, 3 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo elrobv_blok_artikelen( false, 4 ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 </div>
 <!-- /wp:group -->

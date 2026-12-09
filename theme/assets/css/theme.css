@@ -879,7 +879,7 @@ body {
  * Projecten
  * ------------------------------------------------------------------ */
 .elro-kaarten__grid.elro-kaarten__grid {
-	gap: var(--wp--preset--spacing--40);
+	gap: var(--wp--preset--spacing--30);
 	padding: 0;
 	list-style: none;
 }
@@ -910,9 +910,9 @@ body {
 
 .elro-post-card__image {
 	margin: 0;
-	/* Lege plek als er (nog) geen projectfoto is */
+	/* Lege plek als er (nog) geen foto is */
 	background-color: var(--wp--preset--color--navy-700);
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 16 / 10;
 }
 
 .elro-post-card__image img {
@@ -920,7 +920,7 @@ body {
 }
 
 .elro-post-card__body {
-	padding: var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
 }
 
 .elro-post-card__body > * {
@@ -928,7 +928,15 @@ body {
 }
 
 .elro-post-card__body > * + * {
-	margin-top: 0.5rem;
+	margin-top: 0.35rem;
+}
+
+.elro-post-card__title {
+	line-height: 1.25;
+}
+
+.elro-post-card__excerpt {
+	line-height: 1.5;
 }
 
 .elro-post-card__terms,
