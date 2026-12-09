@@ -524,8 +524,8 @@ body {
 		margin-left: auto;
 	}
 
-	/* Tegels half over de hero, half over de lichte band */
-	.elro-tiles {
+	/* Tegels half over de hero, half over de lichte band (alleen direct onder de hero) */
+	.elro-hero + .elro-tiles {
 		margin-top: -4.5rem !important;
 		padding-bottom: var(--wp--preset--spacing--50);
 		background: linear-gradient(180deg, transparent 0, transparent 4.5rem, var(--wp--preset--color--mist) 4.5rem);
@@ -704,4 +704,173 @@ body {
 		display: flex;
 		gap: var(--wp--preset--spacing--50);
 	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Pagina-intro (dienstpagina's)
+ * ------------------------------------------------------------------ */
+.elro-page-hero__title {
+	margin: 0;
+	text-wrap: balance;
+}
+
+.elro-page-hero__lead {
+	margin-top: var(--wp--preset--spacing--30);
+	margin-bottom: var(--wp--preset--spacing--50);
+	max-width: 40rem;
+}
+
+.elro-page-hero .elro-eyebrow {
+	margin-top: 0;
+}
+
+.elro-page-hero__aside {
+	display: none;
+}
+
+.elro-page-hero__icon.elro-page-hero__icon {
+	width: 11rem;
+	aspect-ratio: 1;
+	margin-inline: auto;
+	background: var(--wp--preset--gradient--tile);
+	border: 1px solid var(--wp--preset--color--navy-line);
+	border-radius: var(--wp--custom--radius--medium);
+	box-shadow: var(--wp--preset--shadow--tile);
+}
+
+.elro-page-hero__icon .elro-icon {
+	width: 5.5rem;
+	height: 5.5rem;
+}
+
+@media (min-width: 782px) {
+	.elro-page-hero__aside {
+		display: block;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Dienst-inhoud
+ * ------------------------------------------------------------------ */
+.elro-dienst {
+	gap: var(--wp--preset--spacing--60);
+}
+
+.elro-dienst__tekst > :first-child {
+	margin-top: 0;
+}
+
+.elro-dienst__tekst h2 {
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.elro-dienst__tekst p {
+	color: var(--wp--preset--color--muted);
+}
+
+.elro-card {
+	padding: var(--wp--preset--spacing--50);
+	background: var(--wp--preset--gradient--tile);
+	border: 1px solid var(--wp--preset--color--navy-line);
+	border-radius: var(--wp--custom--radius--medium);
+	box-shadow: var(--wp--preset--shadow--tile);
+}
+
+.elro-card > * {
+	margin-block: 0;
+}
+
+.elro-card > * + * {
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+.elro-card .elro-icon {
+	width: 3rem;
+	height: 3rem;
+}
+
+.elro-card .wp-block-buttons {
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+@media (min-width: 782px) {
+	.elro-dienst__aside .elro-card {
+		position: sticky;
+		top: var(--wp--preset--spacing--50);
+	}
+
+	.elro-card .elro-hero__buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.elro-card .elro-hero__buttons .wp-block-button,
+	.elro-card .elro-hero__buttons .wp-block-button__link {
+		width: 100%;
+	}
+}
+
+/* ------------------------------------------------------------------ *
+ * Werkwijze
+ * ------------------------------------------------------------------ */
+.elro-werkwijze .elro-eyebrow {
+	margin-top: 0;
+}
+
+.elro-werkwijze__title {
+	margin-top: 0;
+}
+
+.elro-werkwijze__title mark {
+	color: var(--wp--preset--color--blue);
+}
+
+.elro-steps.elro-steps {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--40);
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.elro-step {
+	padding: var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--navy-line);
+	border-radius: var(--wp--custom--radius--medium);
+	background-color: var(--wp--preset--color--navy-950);
+}
+
+.elro-step > * {
+	margin-block: 0;
+}
+
+.elro-step > * + * {
+	margin-top: 0.5rem;
+}
+
+.elro-step__nummer {
+	color: var(--wp--preset--color--orange);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 800;
+	line-height: 1;
+}
+
+@media (min-width: 600px) {
+	.elro-steps.elro-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1000px) {
+	.elro-steps.elro-steps {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Kop boven de diensttegels op een gewone pagina */
+.elro-tiles-kop h2 {
+	margin: 0 0 var(--wp--preset--spacing--40);
+}
+
+.elro-tiles:not(.elro-hero + .elro-tiles) {
+	padding-bottom: var(--wp--preset--spacing--60);
 }
