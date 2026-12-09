@@ -7,6 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+const ELROBV_QUERY_MEER_PROJECTEN = 12;
+
 /**
  * Query Loop met projectkaarten.
  *
@@ -14,14 +16,14 @@ defined( 'ABSPATH' ) || exit;
  * @param int  $aantal  Aantal projecten.
  * @return string
  */
-function elrobv_blok_projecten( $archief = true, $aantal = 12 ) {
+function elrobv_blok_projecten( $archief = true, $aantal = 12, $query_id = 0 ) {
 	return elrobv_blok_kaarten(
 		array(
 			'post_type' => 'project',
 			'taxonomy'  => 'project_dienst',
 			'archief'   => $archief,
 			'aantal'    => $aantal,
-			'query_id'  => $archief ? 10 : 11,
+			'query_id'  => $query_id ? $query_id : ( $archief ? 10 : 11 ),
 			'kaart'     => elrobv_projectkaart( $archief ? 2 : 3 ),
 			'kolommen'  => 3,
 			'leeg'      => 'Binnenkort vindt u hier een selectie van onze projecten.',
@@ -89,6 +91,15 @@ add_filter(
 			array( 'core/paragraph', array( 'placeholder' => 'Wat hebben we gedaan en hoe?' ) ),
 			array( 'core/heading', array( 'content' => 'Het resultaat' ) ),
 			array( 'core/paragraph', array( 'placeholder' => 'Wat is het resultaat voor de klant?' ) ),
+			array( 'core/heading', array( 'content' => 'Foto\'s van het project' ) ),
+			array(
+				'core/gallery',
+				array(
+					'linkTo'   => 'lightbox',
+					'columns'  => 3,
+					'sizeSlug' => 'large',
+				),
+			),
 		);
 		return $args;
 	},
@@ -96,3 +107,18 @@ add_filter(
 	2
 );
 
+
+/**
+ * "Meer projecten": het project dat je bekijkt niet nog eens tonen.
+ */
+add_filter(
+	'query_loop_block_query_vars',
+	function ( $query, $block ) {
+		if ( ( $block->context['queryId'] ?? 0 ) === ELROBV_QUERY_MEER_PROJECTEN && is_singular( 'project' ) ) {
+			$query['post__not_in'] = array_merge( $query['post__not_in'] ?? array(), array( get_queried_object_id() ) );
+		}
+		return $query;
+	},
+	10,
+	2
+);

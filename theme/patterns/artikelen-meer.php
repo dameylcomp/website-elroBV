@@ -9,8 +9,8 @@
  * @package elrobv
  */
 ?>
-<!-- wp:group {"align":"full","className":"elro-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"navy-900","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull elro-section has-navy-900-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"align":"full","className":"elro-section elro-meer","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"navy-900","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull elro-section elro-meer has-navy-900-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 <!-- wp:group {"align":"wide","className":"elro-section__kop","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group alignwide elro-section__kop">
 <!-- wp:heading -->

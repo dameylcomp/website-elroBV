@@ -39,6 +39,11 @@
 					"gradient": "linear-gradient(90deg, rgba(1,11,26,0.92) 0%, rgba(1,11,26,0.7) 55%, rgba(1,11,26,0.25) 100%), linear-gradient(0deg, #010B1A 0%, rgba(1,11,26,0) 30%)"
 				},
 				{
+					"slug": "banner-fade",
+					"name": "Banner overloop",
+					"gradient": "linear-gradient(0deg, #010B1A 0%, rgba(1,11,26,0.82) 35%, rgba(1,11,26,0.35) 100%)"
+				},
+				{
 					"slug": "usp",
 					"name": "USP-achtergrond",
 					"gradient": "radial-gradient(ellipse at 75% 20%, #1E375B 0%, #0B2042 35%, #061830 65%, #010B1A 100%)"

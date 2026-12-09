@@ -92,8 +92,8 @@ function elrobv_blok_kaarten( $args ) {
 <!-- /wp:post-template -->' . $paginering . '
 
 <!-- wp:query-no-results -->
-<!-- wp:paragraph {"textColor":"muted"} -->
-<p class="has-muted-color has-text-color">' . esc_html( $args['leeg'] ) . '</p>
+<!-- wp:paragraph {"className":"elro-geen-resultaat","textColor":"muted"} -->
+<p class="elro-geen-resultaat has-muted-color has-text-color">' . esc_html( $args['leeg'] ) . '</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->';

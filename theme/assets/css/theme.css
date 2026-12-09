@@ -1382,3 +1382,115 @@ body {
 .elro-projectkaart:focus-within .elro-post-card__more::after {
 	transform: translateX(3px);
 }
+
+/* ------------------------------------------------------------------ *
+ * Projectpagina: banner met foto en gegevensbalk
+ * ------------------------------------------------------------------ */
+.elro-project-banner {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: 22rem;
+	padding-top: var(--wp--preset--spacing--60);
+	padding-bottom: var(--wp--preset--spacing--50);
+}
+
+.elro-project-banner__foto {
+	position: absolute !important;
+	inset: 0;
+	z-index: -1;
+	margin: 0 !important;
+	max-width: none !important;
+	width: 100% !important;
+	height: 100% !important;
+}
+
+.elro-project-banner__foto img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.elro-project-banner__foto::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--wp--preset--gradient--banner-fade);
+}
+
+.elro-project-banner__inhoud > * {
+	margin-block: 0;
+}
+
+.elro-project-banner__inhoud > * + * {
+	margin-top: var(--wp--preset--spacing--30);
+}
+
+.elro-feitenbalk.elro-feitenbalk {
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--50);
+	margin-top: var(--wp--preset--spacing--40) !important;
+	padding-top: var(--wp--preset--spacing--30);
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--white) 20%, transparent);
+}
+
+.elro-balkfeit > * {
+	margin: 0;
+}
+
+.elro-balkfeit__label {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--x-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.elro-balkfeit__waarde {
+	font-weight: 700;
+}
+
+.elro-balkfeit__termen a {
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+.elro-balkfeit__termen a:hover {
+	color: var(--wp--preset--color--blue);
+	text-decoration: underline;
+}
+
+@media (min-width: 782px) {
+	.elro-project-banner {
+		min-height: 30rem;
+	}
+}
+
+/* Intro en tekst */
+.elro-project-lead .wp-block-post-excerpt__excerpt {
+	margin: 0 0 var(--wp--preset--spacing--40);
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+/* Fotogalerij in de projecttekst */
+.elro-project-tekst .wp-block-gallery {
+	gap: var(--wp--preset--spacing--20);
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.elro-project-tekst .wp-block-gallery .wp-block-image img {
+	border-radius: var(--wp--custom--radius--small);
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.elro-project-tekst .wp-block-gallery .wp-block-image:hover img {
+	opacity: 0.9;
+}
+
+/* "Meer projecten/artikelen" verbergen als er geen andere berichten zijn */
+.elro-meer:has(.elro-geen-resultaat) {
+	display: none;
+}
