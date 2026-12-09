@@ -11,6 +11,7 @@
  */
 
 $elrobv_home = home_url( '/' );
+$elrobv_menu = function_exists( 'elrobv_hoofdmenu_id' ) ? elrobv_hoofdmenu_id() : 0;
 ?>
 <!-- wp:group {"align":"full","className":"elro-header","style":{"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30"}}},"backgroundColor":"navy-950","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull elro-header has-navy-950-background-color has-background" style="padding-top:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30)">
@@ -28,23 +29,7 @@ $elrobv_home = home_url( '/' );
 </div>
 <!-- /wp:group -->
 
-<!-- wp:navigation {"overlayMenu":"mobile","overlayBackgroundColor":"navy-950","overlayTextColor":"white","className":"elro-nav","style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"var:preset|spacing|50"}},"fontSize":"small","layout":{"type":"flex","justifyContent":"center"},"ariaLabel":"Hoofdmenu"} -->
-<!-- wp:navigation-link {"label":"Over ELRO","url":"<?php echo esc_url( $elrobv_home . 'over-elro/' ); ?>","kind":"custom"} /-->
-
-<!-- wp:navigation-submenu {"label":"Diensten","url":"<?php echo esc_url( $elrobv_home . 'diensten/' ); ?>","kind":"custom"} -->
-<!-- wp:navigation-link {"label":"Vochtwering","url":"<?php echo esc_url( $elrobv_home . 'diensten/vochtwering/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Kelderafdichting","url":"<?php echo esc_url( $elrobv_home . 'diensten/kelderafdichting/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Schimmelbestrijding","url":"<?php echo esc_url( $elrobv_home . 'diensten/schimmelbestrijding/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Optrekkend vocht","url":"<?php echo esc_url( $elrobv_home . 'diensten/optrekkend-vocht/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Doorslaand vocht","url":"<?php echo esc_url( $elrobv_home . 'diensten/doorslaand-vocht/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Condensproblemen","url":"<?php echo esc_url( $elrobv_home . 'diensten/condensproblemen/' ); ?>","kind":"custom"} /-->
-<!-- /wp:navigation-submenu -->
-
-<!-- wp:navigation-link {"label":"Projecten","url":"<?php echo esc_url( $elrobv_home . 'projecten/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Kenniscentrum","url":"<?php echo esc_url( $elrobv_home . 'kenniscentrum/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Reviews","url":"<?php echo esc_url( $elrobv_home . 'reviews/' ); ?>","kind":"custom"} /-->
-<!-- wp:navigation-link {"label":"Contact","url":"<?php echo esc_url( $elrobv_home . 'contact/' ); ?>","kind":"custom"} /-->
-<!-- /wp:navigation -->
+<!-- wp:navigation {<?php echo $elrobv_menu ? '"ref":' . (int) $elrobv_menu . ',' : ''; ?>"overlayMenu":"mobile","overlayBackgroundColor":"navy-950","overlayTextColor":"white","className":"elro-nav","style":{"typography":{"fontWeight":"600"},"spacing":{"blockGap":"var:preset|spacing|50"}},"fontSize":"small","layout":{"type":"flex","justifyContent":"center"},"ariaLabel":"Hoofdmenu"} /-->
 
 <!-- wp:buttons {"className":"elro-header__cta"} -->
 <div class="wp-block-buttons elro-header__cta">
