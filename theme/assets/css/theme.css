@@ -1050,3 +1050,145 @@ body {
 .elro-project-tekst p {
 	color: var(--wp--preset--color--muted);
 }
+
+/* ------------------------------------------------------------------ *
+ * Projectpagina: gegevens, vóór/na en reactie (ACF-velden)
+ * ------------------------------------------------------------------ */
+.elro-project-aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.elro-project-aside > * {
+	margin: 0 !important;
+}
+
+@media (min-width: 782px) {
+	.elro-project-aside {
+		position: sticky;
+		top: var(--wp--preset--spacing--50);
+	}
+
+	.elro-dienst__aside .elro-project-aside .elro-card {
+		position: static;
+	}
+}
+
+.elro-feiten__titel {
+	font-size: var(--wp--preset--font-size--large);
+}
+
+.elro-feit {
+	padding-block: 0.75rem;
+	border-top: 1px solid var(--wp--preset--color--navy-line);
+}
+
+.elro-feit > * {
+	margin: 0;
+}
+
+.elro-feit__label {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--x-small);
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+}
+
+.elro-feit__waarde {
+	font-weight: 600;
+}
+
+.elro-project-card__plaats {
+	color: var(--wp--preset--color--muted);
+}
+
+/* Vóór en na */
+.elro-voorna__titel {
+	margin-top: 0;
+}
+
+.elro-voorna__titel mark {
+	color: var(--wp--preset--color--blue);
+}
+
+.elro-voorna__grid.elro-voorna__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--wp--preset--spacing--40);
+	margin-top: var(--wp--preset--spacing--50);
+}
+
+.elro-voorna__item {
+	position: relative;
+	margin: 0 !important;
+}
+
+.elro-voorna__label {
+	position: absolute;
+	top: var(--wp--preset--spacing--30);
+	left: var(--wp--preset--spacing--30);
+	z-index: 1;
+	margin: 0;
+	padding: 0.25rem 0.75rem;
+	border-radius: var(--wp--custom--radius--small);
+	background-color: var(--wp--preset--color--navy-950);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+}
+
+.elro-voorna__foto {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--medium);
+}
+
+.elro-voorna__foto img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+@media (min-width: 782px) {
+	.elro-voorna__grid.elro-voorna__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Reactie van de klant */
+.elro-reactie__kaart {
+	position: relative;
+	padding: var(--wp--preset--spacing--50);
+	border-left: 4px solid var(--wp--preset--color--orange);
+	border-radius: var(--wp--custom--radius--medium);
+	background: var(--wp--preset--gradient--tile);
+}
+
+.elro-reactie__kaart > * {
+	margin-block: 0;
+}
+
+.elro-reactie__tekst {
+	margin-top: var(--wp--preset--spacing--30) !important;
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.elro-reactie__tekst::before {
+	content: "“";
+}
+
+.elro-reactie__tekst::after {
+	content: "”";
+}
+
+.elro-reactie__naam {
+	margin-top: var(--wp--preset--spacing--30) !important;
+	color: var(--wp--preset--color--muted);
+}
+
+.elro-reactie__naam::before {
+	content: "— ";
+}

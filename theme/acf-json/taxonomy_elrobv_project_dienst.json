@@ -1,0 +1,64 @@
+{
+    "key": "taxonomy_elrobv_project_dienst",
+    "title": "Soort werk",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "project_dienst",
+    "object_type": [
+        "project"
+    ],
+    "advanced_configuration": 0,
+    "import_source": "",
+    "import_date": "",
+    "labels": {
+        "name": "Soort werk",
+        "singular_name": "Soort werk",
+        "menu_name": "Soort werk",
+        "all_items": "Alle soorten werk",
+        "edit_item": "Soort werk bewerken",
+        "add_new_item": "Nieuwe soort werk toevoegen",
+        "search_items": "Soort werk zoeken",
+        "not_found": "Niets gevonden"
+    },
+    "description": "",
+    "capabilities": {
+        "manage_terms": "manage_categories",
+        "edit_terms": "manage_categories",
+        "delete_terms": "manage_categories",
+        "assign_terms": "edit_posts"
+    },
+    "public": true,
+    "publicly_queryable": true,
+    "hierarchical": true,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": true,
+    "show_in_rest": true,
+    "rest_base": "",
+    "rest_namespace": "wp\/v2",
+    "rest_controller_class": "WP_REST_Terms_Controller",
+    "show_tagcloud": true,
+    "show_in_quick_edit": true,
+    "show_admin_column": true,
+    "rewrite": {
+        "permalink_rewrite": "custom_permalink",
+        "slug": "soort-werk",
+        "with_front": false,
+        "rewrite_hierarchical": false
+    },
+    "query_var": "taxonomy_key",
+    "query_var_name": "",
+    "default_term": {
+        "default_term_enabled": false,
+        "default_term_name": "",
+        "default_term_slug": "",
+        "default_term_description": ""
+    },
+    "sort": null,
+    "meta_box": "default",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": "",
+    "enable_acf_abilities": true,
+    "ai_description": "",
+    "modified": 1796855435
+}

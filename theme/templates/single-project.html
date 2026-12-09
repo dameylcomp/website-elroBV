@@ -22,18 +22,158 @@
 
 <!-- wp:group {"align":"full","className":"elro-section","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull elro-section" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide","className":"elro-project-foto"} /-->
+<!-- wp:columns {"align":"wide","className":"elro-dienst"} -->
+<div class="wp-block-columns alignwide elro-dienst">
+<!-- wp:column {"width":"64%","className":"elro-dienst__tekst"} -->
+<div class="wp-block-column elro-dienst__tekst" style="flex-basis:64%">
+<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"elro-project-foto"} /-->
 
-<!-- wp:post-content {"className":"elro-project-tekst","layout":{"type":"constrained"}} /-->
+<!-- wp:post-content {"className":"elro-project-tekst","layout":{"type":"default"}} /-->
+</div>
+<!-- /wp:column -->
 
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
-<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--60)">
-<!-- wp:button {"className":"is-style-ghost"} -->
-<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="/projecten/">Alle projecten</a></div>
-<!-- /wp:button -->
+<!-- wp:column {"width":"36%","className":"elro-dienst__aside"} -->
+<div class="wp-block-column elro-dienst__aside" style="flex-basis:36%">
+<!-- wp:group {"className":"elro-project-aside","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-project-aside">
+<!-- wp:group {"className":"elro-card elro-feiten elro-toon-als--plaats elro-toon-als--jaar elro-toon-als--type_pand","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-card elro-feiten elro-toon-als--plaats elro-toon-als--jaar elro-toon-als--type_pand">
+<!-- wp:heading {"level":2,"className":"elro-feiten__titel"} -->
+<h2 class="wp-block-heading elro-feiten__titel">Projectgegevens</h2>
+<!-- /wp:heading -->
 
+<!-- wp:group {"className":"elro-feit elro-toon-als--plaats","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-feit elro-toon-als--plaats">
+<!-- wp:paragraph {"className":"elro-feit__label"} -->
+<p class="elro-feit__label">Plaats</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"plaats"}}}},"className":"elro-feit__waarde"} -->
+<p class="elro-feit__waarde"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elro-feit elro-toon-als--jaar","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-feit elro-toon-als--jaar">
+<!-- wp:paragraph {"className":"elro-feit__label"} -->
+<p class="elro-feit__label">Uitgevoerd in</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"jaar"}}}},"className":"elro-feit__waarde"} -->
+<p class="elro-feit__waarde"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elro-feit elro-toon-als--type_pand","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-feit elro-toon-als--type_pand">
+<!-- wp:paragraph {"className":"elro-feit__label"} -->
+<p class="elro-feit__label">Type pand</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"type_pand"}}}},"className":"elro-feit__waarde"} -->
+<p class="elro-feit__waarde"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elro-card","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-card">
+<!-- wp:heading {"level":2,"className":"elro-feiten__titel"} -->
+<h2 class="wp-block-heading elro-feiten__titel">Ook last van vocht?</h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph {"textColor":"muted","fontSize":"small"} -->
+<p class="has-muted-color has-text-color has-small-font-size">We komen vrijblijvend langs voor een inspectie en een eerlijk advies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons {"className":"elro-hero__buttons"} -->
+<div class="wp-block-buttons elro-hero__buttons">
 <!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Gratis inspectie aanvragen</a></div>
+<!-- /wp:button -->
+</div>
+<!-- /wp:buttons -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"elro-voorna elro-toon-als--foto_voor elro-toon-als--foto_na","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"backgroundColor":"navy-900","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull elro-voorna elro-toon-als--foto_voor elro-toon-als--foto_na has-navy-900-background-color has-background" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide">
+<!-- wp:heading {"className":"elro-voorna__titel"} -->
+<h2 class="wp-block-heading elro-voorna__titel">Vóór en <mark style="background-color:rgba(0, 0, 0, 0)" class="has-inline-color has-blue-color">na</mark></h2>
+<!-- /wp:heading -->
+
+<!-- wp:group {"className":"elro-voorna__grid","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-voorna__grid">
+<!-- wp:group {"className":"elro-voorna__item elro-toon-als--foto_voor","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-voorna__item elro-toon-als--foto_voor">
+<!-- wp:paragraph {"className":"elro-voorna__label"} -->
+<p class="elro-voorna__label">Vóór</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"metadata":{"bindings":{"url":{"source":"acf/field","args":{"key":"foto_voor"}},"alt":{"source":"acf/field","args":{"key":"foto_voor"}}}},"sizeSlug":"large","className":"elro-voorna__foto"} -->
+<figure class="wp-block-image size-large elro-voorna__foto"><img alt=""/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"elro-voorna__item elro-toon-als--foto_na","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-voorna__item elro-toon-als--foto_na">
+<!-- wp:paragraph {"className":"elro-voorna__label"} -->
+<p class="elro-voorna__label">Na</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:image {"metadata":{"bindings":{"url":{"source":"acf/field","args":{"key":"foto_na"}},"alt":{"source":"acf/field","args":{"key":"foto_na"}}}},"sizeSlug":"large","className":"elro-voorna__foto"} -->
+<figure class="wp-block-image size-large elro-voorna__foto"><img alt=""/></figure>
+<!-- /wp:image -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","className":"elro-reactie elro-toon-als--reactie","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull elro-reactie elro-toon-als--reactie" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:group {"className":"elro-reactie__kaart","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-reactie__kaart">
+<!-- wp:paragraph {"className":"elro-eyebrow","textColor":"blue","fontSize":"small"} -->
+<p class="elro-eyebrow has-blue-color has-text-color has-small-font-size">Reactie van de klant</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"reactie"}}}},"className":"elro-reactie__tekst"} -->
+<p class="elro-reactie__tekst"></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"reactie_naam"}}}},"className":"elro-reactie__naam elro-toon-als--reactie_naam"} -->
+<p class="elro-reactie__naam elro-toon-als--reactie_naam"></p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:group {"align":"full","style":{"spacing":{"padding":{"bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull" style="padding-bottom:var(--wp--preset--spacing--60)">
+<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} -->
+<div class="wp-block-buttons">
+<!-- wp:button {"className":"is-style-ghost"} -->
+<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="/projecten/">Alle projecten</a></div>
 <!-- /wp:button -->
 </div>
 <!-- /wp:buttons -->

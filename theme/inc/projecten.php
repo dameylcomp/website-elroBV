@@ -41,6 +41,10 @@ function elrobv_blok_projecten( $archief = true, $aantal = 9 ) {
 
 <!-- wp:post-title {"level":' . ( $archief ? 2 : 3 ) . ',"isLink":true,"className":"elro-project-card__title","fontSize":"large"} /-->
 
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"acf/field","args":{"key":"plaats"}}}},"className":"elro-project-card__plaats elro-toon-als--plaats","fontSize":"x-small"} -->
+<p class="elro-project-card__plaats elro-toon-als--plaats has-x-small-font-size"></p>
+<!-- /wp:paragraph -->
+
 <!-- wp:post-excerpt {"excerptLength":22,"className":"elro-project-card__excerpt","textColor":"muted","fontSize":"small"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->';
@@ -67,3 +71,81 @@ function elrobv_blok_projecten( $archief = true, $aantal = 9 ) {
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query -->';
 }
+
+/**
+ * Startopzet in de editor voor een nieuw project. Het berichttype zelf wordt
+ * door ACF geregistreerd (zie acf-json/); ACF kent geen blok-template.
+ */
+add_filter(
+	'register_post_type_args',
+	function ( $args, $post_type ) {
+		if ( 'project' !== $post_type ) {
+			return $args;
+		}
+		$args['template'] = array(
+			array( 'core/heading', array( 'content' => 'De situatie' ) ),
+			array( 'core/paragraph', array( 'placeholder' => 'Beschrijf het probleem dat de klant had…' ) ),
+			array( 'core/heading', array( 'content' => 'Onze oplossing' ) ),
+			array( 'core/paragraph', array( 'placeholder' => 'Wat hebben we gedaan en hoe?' ) ),
+			array( 'core/heading', array( 'content' => 'Het resultaat' ) ),
+			array( 'core/paragraph', array( 'placeholder' => 'Wat is het resultaat voor de klant?' ) ),
+		);
+		return $args;
+	},
+	10,
+	2
+);
+
+/**
+ * ACF-afbeeldingsvelden in een gekoppeld afbeeldingsblok: ACF geeft voor een
+ * afbeelding (array) geen waarde door, dus hier leveren we URL en alt-tekst.
+ */
+add_filter(
+	'acf/blocks/binding_value',
+	function ( $value, $source_attrs, $block_instance, $attribute_name ) {
+		if ( ! in_array( $attribute_name, array( 'url', 'alt' ), true ) || empty( $source_attrs['key'] ) || ! function_exists( 'get_field' ) ) {
+			return $value;
+		}
+
+		$afbeelding = get_field( $source_attrs['key'] );
+		if ( ! is_array( $afbeelding ) || empty( $afbeelding['url'] ) ) {
+			return $value;
+		}
+
+		if ( 'url' === $attribute_name ) {
+			return $afbeelding['sizes']['large'] ?? $afbeelding['url'];
+		}
+
+		return $afbeelding['alt'] ?? '';
+	},
+	10,
+	4
+);
+
+/**
+ * Blokken verbergen als een ACF-veld leeg is.
+ *
+ * Geef een blok de CSS-klasse "elro-toon-als--{veldnaam}" (meerdere mag). Het
+ * blok wordt alleen getoond als minstens één van die velden gevuld is.
+ */
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		$klassen = $block['attrs']['className'] ?? '';
+		if ( ! $klassen || false === strpos( $klassen, 'elro-toon-als--' ) || ! function_exists( 'get_field' ) ) {
+			return $html;
+		}
+
+		preg_match_all( '/elro-toon-als--([a-z0-9_]+)/', $klassen, $m );
+		foreach ( $m[1] as $veld ) {
+			$waarde = get_field( $veld );
+			if ( ! empty( $waarde ) ) {
+				return $html;
+			}
+		}
+
+		return '';
+	},
+	10,
+	2
+);
