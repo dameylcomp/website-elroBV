@@ -23,6 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *     @type string $meta_blok  Extra blok-markup onder de titel (bijv. plaats of leestijd).
  *     @type string $leeg       Tekst als er niets is.
  *     @type int    $kolommen   Aantal kolommen.
+ *     @type string $kaart      Eigen kaart-markup (vervangt de standaardkaart).
  * }
  * @return string
  */
@@ -36,6 +37,7 @@ function elrobv_blok_kaarten( $args ) {
 			'aantal'    => 9,
 			'query_id'  => 10,
 			'meta_blok' => '',
+			'kaart'     => '',
 			'leeg'      => 'Er is nog niets gepubliceerd.',
 			'kolommen'  => 4,
 		)
@@ -69,6 +71,10 @@ function elrobv_blok_kaarten( $args ) {
 <!-- wp:post-excerpt {"excerptLength":16,"className":"elro-post-card__excerpt","textColor":"muted","fontSize":"small"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->';
+
+	if ( $args['kaart'] ) {
+		$kaart = $args['kaart'];
+	}
 
 	$paginering = $args['archief'] ? '
 
@@ -199,3 +205,64 @@ function elrobv_maak_termen() {
 	}
 }
 add_action( 'after_switch_theme', 'elrobv_maak_termen', 20 );
+
+/**
+ * Filterrij met termen ("Alle projecten", "Vochtwering", ...).
+ *
+ * In een template staat een lege groep met de klassen
+ * "elro-filter elro-filter--{taxonomie}"; die wordt hier bij het tonen gevuld
+ * met links naar het overzicht en de termen die berichten hebben. Zo blijft
+ * de rij actueel, ook als de template in de site-editor is aangepast.
+ */
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		$klassen = $block['attrs']['className'] ?? '';
+		if ( 'core/group' !== $block['blockName'] || ! preg_match( '/elro-filter--([a-z0-9_]+)/', $klassen, $m ) ) {
+			return $html;
+		}
+
+		$taxonomie = get_taxonomy( $m[1] );
+		if ( ! $taxonomie || empty( $taxonomie->object_type[0] ) ) {
+			return '';
+		}
+
+		$termen = get_terms(
+			array(
+				'taxonomy'   => $taxonomie->name,
+				'hide_empty' => true,
+			)
+		);
+		if ( is_wp_error( $termen ) || ! $termen ) {
+			return '';
+		}
+
+		$post_type = get_post_type_object( $taxonomie->object_type[0] );
+		$actief    = is_tax( $taxonomie->name ) ? get_queried_object_id() : 0;
+		$alle_tekst = 'project' === $post_type->name ? 'Alle projecten' : 'Alle artikelen';
+
+		$items   = array();
+		$items[] = sprintf(
+			'<li><a href="%s"%s>%s</a></li>',
+			esc_url( get_post_type_archive_link( $post_type->name ) ),
+			$actief ? '' : ' aria-current="page"',
+			esc_html( $alle_tekst )
+		);
+		foreach ( $termen as $term ) {
+			$items[] = sprintf(
+				'<li><a href="%s"%s>%s</a></li>',
+				esc_url( get_term_link( $term ) ),
+				$actief === $term->term_id ? ' aria-current="page"' : '',
+				esc_html( $term->name )
+			);
+		}
+
+		return sprintf(
+			'<nav class="elro-filter alignwide" aria-label="%s"><ul>%s</ul></nav>',
+			esc_attr( 'Filter op ' . strtolower( $taxonomie->labels->singular_name ) ),
+			implode( '', $items )
+		);
+	},
+	10,
+	2
+);

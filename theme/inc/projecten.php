@@ -22,10 +22,54 @@ function elrobv_blok_projecten( $archief = true, $aantal = 12 ) {
 			'archief'   => $archief,
 			'aantal'    => $aantal,
 			'query_id'  => $archief ? 10 : 11,
-			'meta_blok' => elrobv_blok_acf_tekst( 'plaats', 'elro-post-card__meta' ),
+			'kaart'     => elrobv_projectkaart( $archief ? 2 : 3 ),
+			'kolommen'  => 3,
 			'leeg'      => 'Binnenkort vindt u hier een selectie van onze projecten.',
 		)
 	);
+}
+
+/**
+ * Projectkaart: foto, titel, soort werk, projectgegevens en "Project bekijken".
+ * De hele kaart is klikbaar via de titel.
+ *
+ * @param int $kop Kopniveau van de titel.
+ * @return string
+ */
+function elrobv_projectkaart( $kop = 2 ) {
+	$feit = function ( $veld, $label ) {
+		$waarde = array(
+			'metadata'  => array( 'bindings' => array( 'content' => array( 'source' => 'acf/field', 'args' => array( 'key' => $veld ) ) ) ),
+			'className' => 'elro-kaartfeit__waarde',
+		);
+		return '<!-- wp:group {"className":"elro-kaartfeit elro-toon-als--' . $veld . '","layout":{"type":"flex","flexWrap":"nowrap"}} -->
+<div class="wp-block-group elro-kaartfeit elro-toon-als--' . $veld . '"><!-- wp:paragraph {"className":"elro-kaartfeit__label"} -->
+<p class="elro-kaartfeit__label">' . esc_html( $label ) . '</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph ' . wp_json_encode( $waarde, JSON_UNESCAPED_SLASHES ) . ' -->
+<p class="elro-kaartfeit__waarde"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->';
+	};
+
+	return '<!-- wp:group {"className":"elro-post-card elro-projectkaart","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-post-card elro-projectkaart"><!-- wp:post-featured-image {"aspectRatio":"3/2","className":"elro-post-card__image"} /-->
+
+<!-- wp:group {"className":"elro-post-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-post-card__body"><!-- wp:post-title {"level":' . (int) $kop . ',"isLink":true,"className":"elro-post-card__title","fontSize":"large"} /-->
+
+<!-- wp:post-terms {"term":"project_dienst","separator":" · ","className":"elro-post-card__terms","fontSize":"x-small"} /-->
+
+<!-- wp:group {"className":"elro-kaartfeiten","layout":{"type":"default"}} -->
+<div class="wp-block-group elro-kaartfeiten">' . $feit( 'plaats', 'Plaats' ) . "\n\n" . $feit( 'type_pand', 'Type pand' ) . "\n\n" . $feit( 'jaar', 'Uitgevoerd' ) . '</div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"elro-post-card__more"} -->
+<p class="elro-post-card__more">Project bekijken</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->';
 }
 
 /**

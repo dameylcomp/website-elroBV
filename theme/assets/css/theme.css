@@ -1274,3 +1274,111 @@ body {
 	margin-top: 0.35rem !important;
 	color: var(--wp--preset--color--muted);
 }
+
+/* ------------------------------------------------------------------ *
+ * Filterrij boven overzichten
+ * ------------------------------------------------------------------ */
+.elro-filter ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.elro-filter a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0.5rem 1.125rem;
+	border: 1px solid var(--wp--preset--color--navy-line);
+	border-radius: 999px;
+	color: var(--wp--preset--color--white);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	text-decoration: none;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.elro-filter a:hover {
+	border-color: var(--wp--preset--color--blue);
+}
+
+.elro-filter a[aria-current="page"] {
+	background-color: var(--wp--preset--color--orange-cta);
+	border-color: var(--wp--preset--color--orange-cta);
+}
+
+/* Minder ruimte tussen filterrij en kaarten */
+.elro-filter-rij + .elro-section {
+	padding-top: var(--wp--preset--spacing--40) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Projectkaart: gegevens en "Project bekijken"
+ * ------------------------------------------------------------------ */
+.elro-projectkaart .elro-post-card__body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: var(--wp--preset--spacing--40);
+}
+
+.elro-projectkaart .elro-post-card__title {
+	line-height: 1.2;
+}
+
+.elro-kaartfeiten {
+	margin-top: var(--wp--preset--spacing--30) !important;
+	padding-top: var(--wp--preset--spacing--30);
+	border-top: 1px solid var(--wp--preset--color--navy-line);
+}
+
+.elro-kaartfeiten > * + * {
+	margin-top: 0.25rem;
+}
+
+.elro-kaartfeit.elro-kaartfeit {
+	gap: 0.75rem;
+	font-size: var(--wp--preset--font-size--small);
+}
+
+.elro-kaartfeit p {
+	margin: 0;
+}
+
+.elro-kaartfeit__label {
+	flex: 0 0 6.5rem;
+	font-weight: 700;
+}
+
+.elro-kaartfeit__waarde {
+	color: var(--wp--preset--color--muted);
+}
+
+.elro-post-card__more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: auto !important;
+	padding-top: var(--wp--preset--spacing--30);
+	color: var(--wp--preset--color--orange);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+}
+
+.elro-post-card__more::after {
+	content: "";
+	width: 0.45rem;
+	height: 0.75rem;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+	transition: transform 0.15s ease;
+}
+
+.elro-projectkaart:hover .elro-post-card__more::after,
+.elro-projectkaart:focus-within .elro-post-card__more::after {
+	transform: translateX(3px);
+}
