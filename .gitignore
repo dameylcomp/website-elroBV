@@ -1,3 +1,7 @@
 .env
 *.sql
 node_modules/
+
+# Alleen voor development, niet naar productie
+mu-plugins/mailpit.php
+mu-plugins/dev-host.php
