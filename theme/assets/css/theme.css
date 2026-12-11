@@ -75,23 +75,38 @@ body {
 }
 
 /* ------------------------------------------------------------------ *
- * Lijst met vinkjes (blokstijl "Vinkjes")
+ * Lijst met vinkjes (blokstijlen "Vinkjes" en "Horizontaal")
+ * Een blok heeft maar één blokstijl, dus "Horizontaal" krijgt dezelfde
+ * oranje vinkjes en zet de items naast elkaar.
  * ------------------------------------------------------------------ */
-.wp-block-list.is-style-check {
+.wp-block-list.is-style-check,
+.wp-block-list.is-style-horizontaal {
 	list-style: none;
 	padding-left: 0;
+}
+
+.wp-block-list.is-style-check {
 	display: flex;
 	flex-direction: column;
 	gap: 0.6rem;
 }
 
-.wp-block-list.is-style-check li {
+/* Horizontaal: naast elkaar, op smalle schermen vanzelf onder elkaar */
+.wp-block-list.is-style-horizontaal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--10) var(--wp--preset--spacing--50);
+}
+
+.wp-block-list.is-style-check li,
+.wp-block-list.is-style-horizontaal li {
 	position: relative;
 	padding-left: 2.25rem;
 	margin: 0;
 }
 
-.wp-block-list.is-style-check li::before {
+.wp-block-list.is-style-check li::before,
+.wp-block-list.is-style-horizontaal li::before {
 	content: "";
 	position: absolute;
 	left: 0;
@@ -476,12 +491,6 @@ body {
  * Tablet en desktop
  * ------------------------------------------------------------------ */
 @media (min-width: 782px) {
-	.elro-hero__checks {
-		flex-direction: row;
-		flex-wrap: wrap;
-		column-gap: var(--wp--preset--spacing--50);
-	}
-
 	.elro-hero__buttons {
 		flex-direction: row;
 		align-items: center;

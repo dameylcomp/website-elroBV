@@ -30,8 +30,8 @@ $elrobv_home = home_url( '/' );
 <p class="elro-hero__lead has-muted-color has-text-color has-large-font-size">Duurzame oplossingen voor een gezond en droog huis</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list {"className":"is-style-check elro-hero__checks"} -->
-<ul class="wp-block-list is-style-check elro-hero__checks"><!-- wp:list-item -->
+<!-- wp:list {"className":"is-style-horizontaal elro-hero__checks"} -->
+<ul class="wp-block-list is-style-horizontaal elro-hero__checks"><!-- wp:list-item -->
 <li>Meer dan 25 jaar ervaring</li>
 <!-- /wp:list-item -->
 

@@ -45,6 +45,7 @@ add_action( 'init', function () {
  */
 add_action( 'init', function () {
 	register_block_style( 'core/list', array( 'name' => 'check', 'label' => __( 'Vinkjes', 'elrobv' ) ) );
+	register_block_style( 'core/list', array( 'name' => 'horizontaal', 'label' => __( 'Horizontaal', 'elrobv' ) ) );
 	register_block_style( 'core/button', array( 'name' => 'ghost', 'label' => __( 'Omlijnd wit', 'elrobv' ) ) );
 } );
 
